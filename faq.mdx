@@ -1,0 +1,163 @@
+---
+title: Frequently Asked Questions
+description: Answers to common queries about using ดีเจ Dinning for documentation management and troubleshooting tips.
+---
+
+## Overview
+
+You encounter common questions when managing documentation with ดีเจ Dinning. This page covers account management, content organization, and integration basics. Use the expandable sections below to find quick answers and troubleshooting steps.
+
+<Callout kind="info">
+  Check your account dashboard first for personalized settings and recent activity.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Account Management" icon="user" href="#account">
+    Manage users, permissions, and billing.
+  </Card>
+  <Card title="Content Organization" icon="folder" href="#content">
+    Structure pages, folders, and navigation.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect with GitHub, Slack, and APIs.
+  </Card>
+</Columns>
+
+## Account Management
+
+<ExpandableGroup>
+  <Expandable title="How do you create a new account?">
+    Follow these steps to sign up:
+
+    <Steps>
+      <Step title="Visit Signup" icon="globe">
+        Go to https://djdinning.com/signup.
+      </Step>
+      <Step title="Enter Details" icon="user-plus">
+        Provide your email, password, and team name.
+      </Step>
+      <Step title="Verify Email" icon="mail">
+        Check your inbox and click the verification link.
+      </Step>
+      <Step title="Set Up Team" icon="users">
+        Invite team members via the dashboard.
+      </Step>
+    </Steps>
+  </Expandable>
+
+  <Expandable title="What if you forget your password?" default-open="true">
+    Reset it quickly:
+
+    1. Click "Forgot Password" on the login page.
+    2. Enter your email address.
+    3. Check your inbox for the reset link (expires in 1 hour).
+    4. Set a new password meeting these requirements: 12+ characters, one uppercase, one number.
+
+    <Callout kind="tip">
+      Enable two-factor authentication (2FA) after resetting for added security.
+    </Callout>
+  </Expandable>
+</ExpandableGroup>
+
+## Content Organization
+
+Organize your documentation into folders and pages for easy navigation.
+
+<ExpandableGroup>
+  <Expandable title="How do you create folders and pages?">
+    Use the dashboard:
+
+    ```javascript
+    // Example folder structure in JSON export
+    {
+      "docs": {
+        "guides": {
+          "quickstart.mdx": "content here",
+          "advanced.mdx": "more content"
+        },
+        "api": {
+          "endpoints.mdx": "API docs"
+        }
+      }
+    }
+    ```
+
+    1. Click "New Folder" in the sidebar.
+    2. Name it (e.g., `guides`).
+    3. Add pages with "New Page" inside folders.
+  </Expandable>
+
+  <Expandable title="Can you import Markdown files?">
+    Yes, drag and drop `.mdx` or `.md` files into folders. ดีเจ Dinning auto-parses frontmatter and components.
+  </Expandable>
+</ExpandableGroup>
+
+## Integration Basics
+
+Connect ดีเจ Dinning to your tools for seamless workflows.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Sync repos automatically.
+
+    <Steps>
+      <Step title="Connect Repo">
+        Go to Settings > Integrations > GitHub.
+      </Step>
+      <Step title="Authorize">
+        Grant access to selected repositories.
+      </Step>
+      <Step title="Deploy Hook">
+        Add webhook: `https://api.djdinning.com/webhooks/github/YOUR_WEBHOOK_ID`
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="API Integration" icon="code">
+    Use the REST API with your token.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const response = await fetch('https://api.djdinning.com/v1/docs', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer YOUR_API_TOKEN',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          title: 'New Page',
+          content: '# Hello World'
+        })
+      });
+      ```
+      ```python
+      import requests
+
+      response = requests.post(
+          'https://api.djdinning.com/v1/docs',
+          headers={
+              'Authorization': 'Bearer YOUR_API_TOKEN',
+              'Content-Type': 'application/json'
+          },
+          json={
+              'title': 'New Page',
+              'content': '# Hello World'
+          }
+      )
+      ```
+    </CodeGroup>
+
+    <ParamField path="token" param-type="string" required="true">
+      Your API token from Settings > API Keys.
+    </ParamField>
+  </Tab>
+</Tabs>
+
+| Integration | Status | Setup Time |
+|-------------|--------|------------|
+| GitHub      | ✅ Live | 2 minutes |
+| Slack       | ✅ Live | 1 minute  |
+| Zapier      | 🔄 Beta | 5 minutes |
+
+<Callout kind="success">
+  Test integrations in a staging environment first.
+</Callout>

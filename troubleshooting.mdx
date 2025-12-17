@@ -1,0 +1,104 @@
+---
+title: Troubleshooting Common Issues
+description: Solutions to frequent problems encountered while using the documentation platform.
+---
+
+## Access Issues
+
+Encounter login failures or permission errors? Follow these steps to regain access quickly.
+
+<Callout kind="tip">
+  Always check your network connection first. Corporate firewalls often block documentation portals.
+</Callout>
+
+<Steps>
+  <Step title="Verify Credentials" icon="user">
+    Confirm your email and password. Reset via the forgot password link if needed.
+
+    ```bash
+    # Example: Check browser console for auth errors
+    console.log('Auth token:', localStorage.getItem('auth_token'));
+    ```
+  </Step>
+  <Step title="Clear Browser Cache" icon="trash-2">
+    Clear cookies and cache for the documentation site.
+
+    <Tabs>
+      <Tab title="Chrome" icon="chrome">
+        Press `Ctrl` + `Shift` + `Delete`, select "Cookies and other site data", then reload.
+      </Tab>
+      <Tab title="Firefox" icon="firefox">
+        Go to Settings > Privacy & Security > Cookies and Site Data > Clear Data.
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Contact Support" icon="mail">
+    Submit a ticket with your browser details and error screenshot.
+  </Step>
+</Steps>
+
+## Content Sync Errors
+
+Sync issues occur when GitHub repositories fail to update your documentation space. Use these fixes.
+
+| Error Code | Description | Common Cause |
+|------------|-------------|--------------|
+| SYNC-001  | Repository not found | Invalid repo URL |
+| SYNC-002  | Branch mismatch | Main vs master |
+| SYNC-003  | Permission denied | Missing webhook access |
+
+<CodeGroup tabs="npm CLI,CLI">
+  ```bash
+  # Update sync configuration
+  npx @dj-dinning/docs sync --repo "your-org/your-docs" --branch "main"
+  ```
+  ```bash
+  # Force resync with token
+  dj-docs sync --token YOUR_SYNC_TOKEN --repo your-org/your-docs
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Sync Debugging" default-open="false">
+  Enable verbose logging:
+
+  ```javascript
+  // In your config.json
+  {
+    "sync": {
+      "verbose": true,
+      "webhookUrl": "https://hooks.dj-dinning.com/webhooks/docs"
+    }
+  }
+  ```
+
+  Check logs for `{error}` details and verify webhook permissions in GitHub.
+</Expandable>
+
+## Performance Tips
+
+Slow loading times? Optimize your documentation setup for better speeds.
+
+<Columns cols={3}>
+  <Card title="Enable Caching" icon="hard-drive" href="#">
+    Configure edge caching to reduce load times by `>50%`.
+  </Card>
+  <Card title="Optimize Images" icon="image" href="#">
+    Use WebP format and lazy loading for screenshots.
+  </Card>
+  <Card title="Minify Assets" icon="code" href="#">
+    Run build with minification flags.
+  </Card>
+</Columns>
+
+<Callout kind="alert">
+  Avoid embedding large videos directly. Host on external platforms like YouTube.
+</Callout>
+
+For persistent slowdowns, review your custom components. Limit nested `<Expandable>` usage and test with production builds.
+
+```bash
+# Performance audit command
+dj-docs build --analyze --minify
+```
+
+These solutions resolve `>90%` of reported issues. If problems persist, gather console logs and browser details before contacting support.

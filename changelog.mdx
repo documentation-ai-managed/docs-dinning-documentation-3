@@ -1,0 +1,162 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements to the ดีเจ Dinning platform.
+---
+
+## Overview
+
+Stay updated with the latest releases of ดีเจ Dinning. You receive new features, performance improvements, and bug fixes regularly to enhance your restaurant management experience. Check this page for details on each version.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the Discord community to get notifications about new releases.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Upgrade Guide" icon="settings" href="/docs/upgrading">
+    Follow these steps to update your installation safely.
+  </Card>
+  <Card title="API Changes" icon="code" href="/docs/api/changelog">
+    Review breaking changes in the API documentation.
+  </Card>
+  <Card title="GitHub Releases" icon="github" href="https://github.com/djdinning/platform/releases" target="_blank" cta="View All">
+    Full release notes and assets.
+  </Card>
+</Columns>
+
+## Recent Updates
+
+<Update label="2024-10-20" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time table availability notifications via WebSockets.
+- Introduced loyalty program integration with point redemption at checkout.
+
+## Improvements
+
+- Optimized reservation search to reduce query time by 40%.
+- Enhanced mobile UI for tablet-based order management.
+
+## Bug Fixes
+
+- Fixed sync issues between kitchen display and front-of-house orders.
+- Resolved payment gateway timeout errors during peak hours.
+
+</Update>
+
+<Update label="2024-09-15" description="v2.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched AI-powered menu recommendations based on customer preferences.
+- Added multi-location support for chain restaurants.
+
+## Breaking Changes
+
+- Updated authentication to use JWT tokens instead of sessions. Migrate your integrations.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Old session auth
+fetch('/api/reservations', {
+  headers: { 'Session-ID': 'your-session-id' }
+});
+
+// New JWT auth
+fetch('/api/reservations', {
+  headers: { 
+    'Authorization': `Bearer ${YOUR_JWT_TOKEN}`,
+    'Content-Type': 'application/json'
+  }
+});
+```
+```python
+import requests
+
+# Old session auth
+response = requests.get('/api/reservations', 
+                       headers={'Session-ID': 'your-session-id'})
+
+# New JWT auth
+response = requests.get('/api/reservations', 
+                       headers={
+                           'Authorization': f'Bearer {YOUR_JWT_TOKEN}',
+                           'Content-Type': 'application/json'
+                       })
+```
+</CodeGroup>
+
+## Improvements
+
+- Dashboard now loads 2x faster with lazy-loaded charts.
+
+## Bug Fixes
+
+- Corrected duplicate reservation entries from concurrent bookings.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.5.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Streamlined reporting with export to PDF and CSV formats.
+- Better error handling for third-party delivery integrations (e.g., GrabFood).
+
+## Bug Fixes
+
+- Patched vulnerability in user role permissions (CVE-2024-XXXX).
+- Fixed order history pagination on high-volume accounts.
+
+</Update>
+
+## How to Upgrade
+
+Follow these steps to update your ดีเจ Dinning instance.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Create a full backup of your database and files.
+
+    ```bash
+    pg_dump djdinning_prod > backup_$(date +%Y%m%d).sql
+    tar -czf files_backup_$(date +%Y%m%d).tar.gz /app/uploads/
+    ```
+  </Step>
+  <Step title="Update Code" icon="download">
+    Pull the latest changes from your repository.
+  </Step>
+  <Step title="Run Migrations" icon="play">
+    <Tabs>
+      <Tab title="Docker" icon="container">
+        ```bash
+        docker-compose exec app npm run migrate
+        ```
+      </Tab>
+      <Tab title="Direct" icon="terminal">
+        ```bash
+        npm run migrate:prod
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+    Restart your application servers and test core features.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced: Custom Integrations" default-open="false">
+  If you have custom plugins, review the `{plugins}` directory for deprecated APIs. Update calls to `getReservations()` which now requires `{startDate}` and `{endDate}` parameters.
+
+  ```javascript
+  // Updated API call
+  const reservations = await api.getReservations({
+    startDate: '2024-10-01',
+    endDate: '2024-10-20'
+  });
+  ```
+</Expandable>
+
+<Callout kind="tip">
+  Test upgrades in staging first. Use the `NODE_ENV=staging` flag for safer deployments.
+</Callout>

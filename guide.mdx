@@ -1,0 +1,100 @@
+---
+title: Managing Project Documentation
+description: Step-by-step guidance on creating, editing, and maintaining your documentation for effective project collaboration.
+---
+
+## Overview
+
+ดีเจ Dinning Documentation provides a centralized space to organize your project docs. You create pages, structure content hierarchically, and collaborate seamlessly with your team. Follow these steps to build maintainable documentation that scales with your project.
+
+<Callout kind="tip">
+  Start with a clear outline. Plan your page hierarchy before creating content to ensure intuitive navigation.
+</Callout>
+
+## Creating New Pages
+
+Use the dashboard to add pages quickly. Each page supports rich MDX content, including components for interactive guides.
+
+<Steps>
+  <Step title="Navigate to Pages" icon="book-open">
+    Open the sidebar and select **Pages**. Click the **+ New Page** button.
+  </Step>
+  <Step title="Set Details" icon="settings">
+    Enter a title like "API Reference" and select a parent page for hierarchy. Choose **guide.mdx** as the file type for step-by-step content.
+  </Step>
+  <Step title="Add Frontmatter" icon="edit-3">
+    Paste the YAML frontmatter with `title` and `description`. Save to generate the page.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Preview changes, then click **Publish**. Your page now appears in navigation.
+  </Step>
+</Steps>
+
+## Editing and Structuring Content
+
+Edit pages directly in the visual editor or source mode. Structure with headings, lists, and components for better readability.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit">
+    Drag-and-drop components like `<Steps>` or `<Callout>`. Real-time preview shows how your docs render.
+  </Tab>
+  <Tab title="Source Mode" icon="code">
+    Write raw MDX. Use H2 for sections and escape special characters like `{variable}` with backticks.
+  </Tab>
+</Tabs>
+
+Link pages with Markdown syntax: `[API Guide](/docs/api-guide)`. For structure, maintain heading hierarchy: H2 for main sections, H3 for subsections.
+
+```markdown
+## API Endpoints (H2)
+
+### GET Users (H3)
+
+Fetch user data from `/api/users`.
+```
+
+<Columns cols={2}>
+  <Card title="Best Practices" icon="check-circle" href="/docs/best-practices">
+    Follow these tips for clean structure.
+  </Card>
+  <Card title="Component Reference" icon="layers" href="/docs/components">
+    Explore all available components.
+  </Card>
+</Columns>
+
+## Collaboration Workflows
+
+Invite team members and use version history for safe edits.
+
+<CodeGroup tabs="Markdown,Frontmatter">
+```markdown
+<!-- Link to team page -->
+[Team Guidelines](/docs/team-guide)
+
+- Review changes before merging
+- Use `@mentions` for feedback
+```
+```yaml
+---
+title: Team Guidelines
+description: Collaboration rules for docs
+tags: ["team", "workflow"]
+---
+```
+</CodeGroup>
+
+<ExpandableGroup>
+  <Expandable title="Advanced Workflow" default-open="false">
+    Set up approvals: Assign reviewers in page settings. Track changes with diffs and rollback if needed.
+
+    | Workflow Step | Action | Responsible |
+    |---------------|--------|-------------|
+    | Draft        | Create | Writer     |
+    | Review       | Approve| Lead       |
+    | Publish      | Deploy | Maintainer |
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Consistent docs improve onboarding. Review quarterly and update based on user feedback.
+</Callout>

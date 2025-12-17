@@ -1,0 +1,133 @@
+---
+title: Welcome to ดีเจ Dinning Documentation
+description: An overview of the ดีเจ Dinning documentation platform, designed to help you organize and manage all your project documentation efficiently.
+---
+
+## Overview
+
+ดีเจ Dinning Documentation provides a centralized space to create, organize, and publish your project's documentation. You build knowledge bases using MDX, a powerful blend of Markdown and JSX components that deliver interactive, professional docs. Access features like rich components, version history, and search to streamline your workflow.
+
+This platform supports teams by enabling collaborative editing, custom themes, and seamless deployment. Start with simple Markdown files and scale to complex guides with code examples, diagrams, and interactive elements.
+
+## Key Features
+
+Discover the core capabilities that make ดีเจ Dinning Documentation your go-to tool.
+
+<Columns cols={3}>
+  <Card title="Rich Components" icon="components" href="/docs/components">
+    Use pre-built JSX components like `<Callout>`, `<Steps>`, and `<Tabs>` to create engaging content without custom code.
+  </Card>
+  <Card title="MDX Support" icon="file-text" href="/docs/mdx">
+    Write in familiar Markdown syntax while embedding interactive elements for tutorials and API references.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versions">
+    Track changes with Git integration and publish versioned docs for stable releases.
+  </Card>
+</Columns>
+
+| Feature | Benefit | Example Use Case |
+|---------|---------|------------------|
+| Search | Instant results across all docs | Find API endpoints quickly |
+| Themes | Custom branding | Match your `{brandColor}` (#3B82F6) |
+| Analytics | Usage insights | Track popular guides |
+
+## Get Started in Minutes
+
+Follow these steps to set up your first documentation site.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://djdinning.com` with your email. Verify instantly.
+  </Step>
+  <Step title="New Project" icon="plus">
+    Click "New Docs" and name your space, like "ดีเจ Dinning API".
+  </Step>
+  <Step title="Add First Page" icon="file-plus">
+    Create `introduction.mdx` with YAML frontmatter and basic content.
+  </Step>
+  <Step title="Publish" icon="rocket">
+    Preview changes, then deploy to a custom domain.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable dark mode in settings for better editing experience during late-night sessions.
+</Callout>
+
+## Platform-Specific Setup
+
+Customize your workflow based on your environment.
+
+<Tabs>
+  <Tab title="VS Code" icon="code">
+    Install the MDX extension for live previews.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install @mdx-js/mdx --save-dev
+```
+```bash
+yarn add @mdx-js/mdx --dev
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Connect your repo for automatic deployments.
+
+    ```yaml
+    # .github/workflows/docs.yml
+    name: Deploy Docs
+    on: [push]
+    jobs:
+      deploy:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - run: npm run build
+          - uses: peaceiris/actions-gh-pages@v3
+            with:
+              github_token: ${{ secrets.GITHUB_TOKEN }}
+              publish_dir: ./dist
+    ```
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Use the DJ Docs CLI for local development.
+
+    ```bash
+    npx @djdinning/docs init my-docs
+    cd my-docs
+    npm run dev
+    ```
+  </Tab>
+</Tabs>
+
+## Advanced Tips
+
+<ExpandableGroup>
+  <Expandable title="Customize Components" default-open="false">
+    Extend with custom JSX. Import your components in `layout.mdx`:
+
+    ```jsx
+    import { CustomChart } from './components/Chart';
+
+    <CustomChart data={yourData} />
+    ```
+
+    Override defaults by editing `theme.config.js`.
+  </Expandable>
+  <Expandable title="SEO Optimization">
+    Add meta tags in frontmatter:
+
+    ```yaml
+    ---
+    title: "Your Page"
+    description: "Optimized description"
+    keywords: ["docs", "mdx", "dinning"]
+    ---
+    ```
+
+    Use `<Image>` with `priority={true}` for above-the-fold visuals.
+  </Expandable>
+</ExpandableGroup>
+
+Start building today—your documentation deserves ดีเจ Dinning's polish!

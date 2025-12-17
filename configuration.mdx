@@ -1,0 +1,125 @@
+---
+title: Configuring Your Documentation Space
+description: Learn how to customize settings, permissions, and branding to tailor the platform to your project's needs.
+---
+
+## Overview
+
+Customize your ดีเจ Dinning Documentation space to match your project's requirements. Manage space organization for better content structure, set user permissions to control access, and apply brand customization for a professional look. Follow these guides to get started quickly.
+
+<Columns cols={3}>
+  <Card title="Space Organization" icon="folder" href="#space-organization">
+    Structure your documentation into logical spaces and sections.
+  </Card>
+  <Card title="User Permissions" icon="users" href="#user-permissions">
+    Control who can view, edit, or administer content.
+  </Card>
+  <Card title="Brand Customization" icon="palette" href="#brand-customization">
+    Apply your logo, colors, and themes.
+  </Card>
+</Columns>
+
+## Space Organization
+
+Organize your documentation into spaces to separate projects or topics. Create spaces for API docs, user guides, and changelogs.
+
+<Steps>
+  <Step title="Create a New Space" icon="plus">
+    Navigate to the Spaces dashboard and click "New Space". Enter a name like "API Reference" and select a description.
+  </Step>
+  <Step title="Add Sections" icon="list">
+    Inside the space, create sections such as "Endpoints" or "Authentication". Drag and drop to reorder.
+  </Step>
+  <Step title="Assign Pages" icon="file-text">
+    Move existing pages into sections or create new MDX pages directly.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use nested sections for deep hierarchies, like "Authentication > OAuth2".
+</Callout>
+
+## User Permissions
+
+Set permissions to manage access levels. Roles include Viewer, Editor, and Admin.
+
+<Tabs>
+  <Tab title="Viewer" icon="eye">
+    Viewers read content but cannot edit. Ideal for end users.
+
+    ```yaml
+    permissions:
+      role: viewer
+      actions: ["read"]
+    ```
+  </Tab>
+  <Tab title="Editor" icon="edit">
+    Editors modify pages and add content.
+
+    ```yaml
+    permissions:
+      role: editor
+      actions: ["read", "write", "delete"]
+    ```
+  </Tab>
+  <Tab title="Admin" icon="shield">
+    Admins handle full control, including user management.
+
+    ```yaml
+    permissions:
+      role: admin
+      actions: ["read", "write", "delete", "manage_users"]
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="warning">
+  Review permissions regularly to prevent unauthorized changes.
+</Callout>
+
+## Brand Customization
+
+Tailor the visual identity with your brand elements. Update the primary color to `#3B82F6` and add your logo.
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "brand": {
+      "primaryColor": "#3B82F6",
+      "logoUrl": "https://your-domain.com/logo.svg",
+      "favicon": "https://your-domain.com/favicon.ico"
+    }
+  }
+  ```
+  ```yaml
+  brand:
+    primaryColor: "#3B82F6"
+    logoUrl: "https://your-domain.com/logo.svg"
+    favicon: "https://your-domain.com/favicon.ico"
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Theme Options" default-open="false">
+  Customize fonts and sidebar behavior.
+
+  ```css
+  :root {
+    --font-family: 'Inter', sans-serif;
+    --sidebar-width: 280px;
+  }
+  ```
+
+  Set `sidebarSticky={true}` for fixed navigation on scroll.
+</Expandable>
+
+```mermaid
+graph TD
+    A[Admin Login] --> B[Space Settings]
+    B --> C[Permissions Tab]
+    C --> D[Assign Roles]
+    B --> E[Brand Tab]
+    E --> F[Save Config]
+    F --> G[Publish Changes]
+```
+
+These configurations ensure your ดีเจ Dinning Documentation space aligns perfectly with your project. Test changes in preview mode before publishing.
